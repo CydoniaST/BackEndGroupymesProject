@@ -28,8 +28,12 @@ public class ClientServiceImpl implements ClientService{
     public ClientDto createClient(ClientDto clientDto) {
         try {
             Client client = ClientMapper.mapToClient(clientDto);
-            Client savedClient = clientRepository.save(client);
-            return ClientMapper.mapToClientDto(savedClient);
+            Client clientSearch = clientRepository.findClientByEmail(client.getEmail());
+            if(clientSearch == null){
+                Client savedClient = clientRepository.save(client);
+                return ClientMapper.mapToClientDto(savedClient);
+            } else throw new CustomException("El correo ya está en uso. Por favor, usa un correo diferente.");
+
         } catch (DataIntegrityViolationException e) {
             // Lanza una excepción personalizada o devuelve un error con un mensaje claro
             throw new CustomException("El correo ya está en uso. Por favor, usa un correo diferente.");
