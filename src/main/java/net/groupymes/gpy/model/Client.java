@@ -15,6 +15,9 @@ public class Client {
     @Column(name = "correo", nullable = false, unique = true)
     private String email;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    private User user;
+
     //Estudiar si almacenar las API key
     //@OneToOne
     //private String fbApiKey; gAnalyticsApiKey;
@@ -51,4 +54,5 @@ public class Client {
     public String getEmail() {
         return email;
     }
+
 }
