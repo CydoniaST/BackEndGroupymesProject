@@ -11,6 +11,7 @@ import org.springframework.http.HttpMethod;
 //SECURITY IMPORTS
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -61,7 +62,47 @@ public class SecurityConfiguration {
             return authProvider;
         }
 
+
+        //http basic deprecated
+        /*@Bean
+        public SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
+            http
+                    .authorizeHttpRequests(authorize -> authorize
+                            .requestMatchers("/api/**").authenticated()
+                    )
+                    .exceptionHandling(handling ->
+                            handling.authenticationEntryPoint(unauthorizedHandlerJwt)
+                    )
+                    .httpBasic()  // Habilitar la autenticación básica
+                    .and()
+                    .sessionManagement(session ->
+                            session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                    );
+
+            return http.build();
+        }*/
+
+        //http basic weno
         @Bean
+        public SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
+            http
+                    .authorizeHttpRequests(authorize -> authorize
+                            .requestMatchers("/api/**").authenticated()
+                    )
+                    .exceptionHandling(exception -> exception
+                            .authenticationEntryPoint(unauthorizedHandlerJwt)
+                    )
+                    .httpBasic(Customizer.withDefaults()) // Configuración recomendada en la nueva versión
+                    .sessionManagement(session -> session
+                            .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                    );
+
+            return http.build();
+        }
+
+
+    //solo jwt
+        /*@Bean
         @Order(1)
         public SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
 
@@ -98,7 +139,7 @@ public class SecurityConfiguration {
             http.addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
 
             return http.build();
-        }
+        }*/
 
         //COMMENTED OUT UNTIL NEEDED
 //        @Bean

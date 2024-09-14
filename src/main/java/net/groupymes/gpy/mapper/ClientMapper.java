@@ -9,7 +9,8 @@ public class ClientMapper {
         return new ClientDto(
                 client.getId(),
                 client.getCompany(),
-                client.getEmail()
+                client.getEmail(),
+                client.getUser()
         );
     }
 
@@ -17,7 +18,8 @@ public class ClientMapper {
         return new Client(
                 clientDto.getId(),
                 clientDto.getCompany(),
-                clientDto.getEmail()
+                clientDto.getEmail(),
+                clientDto.getUser()
         );
     }
 

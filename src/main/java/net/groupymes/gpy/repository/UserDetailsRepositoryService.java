@@ -21,6 +21,7 @@ public class UserDetailsRepositoryService implements UserDetailsService {
 
     @Value("${security.adminEncodedPassword}")
     private String adminEncodedPassword;
+
     @Autowired
     private UserRepository userRepository;
 

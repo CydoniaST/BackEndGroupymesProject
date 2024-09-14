@@ -1,6 +1,7 @@
 package net.groupymes.gpy.dto;
 
 import jakarta.persistence.Column;
+import net.groupymes.gpy.model.User;
 
 public class ClientDto {
 
@@ -10,13 +11,16 @@ public class ClientDto {
 
     private String email;
 
+    private User user;
+
     public ClientDto() {
     }
 
-    public ClientDto(Long id, String company, String email) {
+    public ClientDto(Long id, String company, String email, User user) {
         this.id = id;
         this.company = company;
         this.email = email;
+        this.user = user;
     }
 
     public Long getId() {
@@ -41,5 +45,13 @@ public class ClientDto {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

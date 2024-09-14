@@ -1,7 +1,14 @@
 package net.groupymes.gpy.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
 public class Client {
 
@@ -22,37 +29,16 @@ public class Client {
     //@OneToOne
     //private String fbApiKey; gAnalyticsApiKey;
 
-    public Client() {
-    }
-
-    public Client(Long id, String company, String email) {
+    public Client(Long id, String company, String email, User user) {
         this.id = id;
         this.company = company;
         this.email = email;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setCompany(String company) {
+    public Client(String company, String email, User user){
         this.company = company;
-    }
-
-    public void setEmail(String email) {
         this.email = email;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getCompany() {
-        return company;
-    }
-
-    public String getEmail() {
-        return email;
+        this.user = user;
     }
 
 }

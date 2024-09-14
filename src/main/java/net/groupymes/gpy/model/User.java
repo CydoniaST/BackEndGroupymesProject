@@ -29,6 +29,8 @@ public class User {
     @ElementCollection(fetch = FetchType.EAGER)
     private List<String> roles;
 
+    @Getter
+    @Setter
     @OneToOne(mappedBy = "user")
     private Client client;
 
