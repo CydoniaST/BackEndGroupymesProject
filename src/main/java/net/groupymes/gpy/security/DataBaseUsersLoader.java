@@ -22,20 +22,21 @@ public class DataBaseUsersLoader {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @PostConstruct    //two user default
-    private void initDatabase() {
-        // add user in bbdd
-        userRepository.save(new User("joselu", passwordEncoder.encode("mato"), "ADMIN"));
-        userRepository.save(new User("perro", passwordEncoder.encode("xanxe"), "USER"));
+    @PostConstruct
+    public void initDatabase() {
+        // Crear los usuarios
+        User admin = new User("joselu", passwordEncoder.encode("mato"), "ADMIN");
+        User pringao = new User("perro", passwordEncoder.encode("xanxe"), "USER");
 
-        /*User admin = userRepository.findByUsername("joselu");
-        User pringao = userRepository.findByUsername("perro");
+        userRepository.save(admin);
+        userRepository.save(pringao);
 
+        // Crear los clientes y asociarlos a los usuarios
         Client joselu = new Client("joselu", "joselu@gmail.com", admin);
         Client perro = new Client("perro", "perrete@perrete.com", pringao);
 
         clientRepository.save(joselu);
-        clientRepository.save(perro);*/
+        clientRepository.save(perro);
     }
 
 

@@ -41,7 +41,7 @@ public class UserController {
     private JwtTokenProvider jwtTokenProvider;
 
 
-    @PostConstruct
+    /*@PostConstruct
     public void init() {
         User admin = userRepository.findByUsername("joselu");
         User pringao = userRepository.findByUsername("perro");
@@ -56,7 +56,7 @@ public class UserController {
         // Guardar los clientes con la asociación a User
         clientRepository.save(joselu);
         clientRepository.save(perro);
-    }
+    }*/
 
 
 
