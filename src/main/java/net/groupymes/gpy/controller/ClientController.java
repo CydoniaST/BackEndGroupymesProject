@@ -8,6 +8,7 @@ import net.groupymes.gpy.model.Client;
 import net.groupymes.gpy.service.ClientService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,11 +20,43 @@ public class ClientController {
 
     private ClientService clientService;
 
+
+    @PostMapping("/create")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ClientDto> createClient(@RequestBody ClientDto clientDto) {
+        ClientDto newClient = clientService.createClient(clientDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(newClient);
+    }
+
+    @PutMapping("/update/{clientId}")
+    @PreAuthorize("hasRole('ADMIN') or #clientDto.username == authentication.name")
+    public ResponseEntity<ClientDto> updateClient(@PathVariable Long clientId, @RequestBody ClientDto clientDto) {
+        ClientDto updatedClient = clientService.updateClient(clientId, clientDto);
+        return ResponseEntity.ok(updatedClient);
+    }
+
+
+    @DeleteMapping("/delete/{clientId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> deleteClient(@PathVariable Long clientId) {
+        clientService.deleteClient(clientId);
+        return ResponseEntity.noContent().build();
+    }
+
+
+    @GetMapping("/{clientId}")
+    @PreAuthorize("hasRole('ADMIN') or #clientDto.username == authentication.name")
+    public ResponseEntity<ClientDto> getClientById(@PathVariable Long clientId) {
+        ClientDto client = clientService.getClientById(clientId);
+        return ResponseEntity.ok(client);
+    }
+
+
     //CRUD
     //Build Add Employee REST API
 
     //POST -> Create client
-    @PostMapping
+    /*@PostMapping
     public ResponseEntity<Object> createClient(@RequestBody ClientDto clientDto){
         try {
             ClientDto createdClient = clientService.createClient(clientDto);
@@ -70,5 +103,5 @@ public class ClientController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build(); //404 Not Found si no existe
         }
     }
-
+*/
 }
