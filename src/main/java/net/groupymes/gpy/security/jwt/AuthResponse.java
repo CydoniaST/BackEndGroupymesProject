@@ -4,7 +4,8 @@ public class AuthResponse {
 
 	private Status status;
 	private String message;
-	private String error;
+	private String response;
+
 
 	public enum Status {
 		SUCCESS, FAILURE
@@ -18,10 +19,10 @@ public class AuthResponse {
 		this.message = message;
 	}
 
-	public AuthResponse(Status status, String message, String error) {
+	public AuthResponse(Status status, String message, String response) {
 		this.status = status;
 		this.message = message;
-		this.error = error;
+		this.response = response;
 	}
 
 	public Status getStatus() {
@@ -40,17 +41,19 @@ public class AuthResponse {
 		this.message = message;
 	}
 
-	public String getError() {
-		return error;
+	public String getResponse() {
+		return response;
 	}
 
-	public void setError(String error) {
-		this.error = error;
+	public void setResponse(String response) {
+		this.response = response;
 	}
 
 	@Override
 	public String toString() {
-		return "LoginResponse [status=" + status + ", message=" + message + ", error=" + error + "]";
+		return "LoginResponse [status=" + status + ", message=" + message + ", response=" + response + "]";
 	}
+
+
 
 }

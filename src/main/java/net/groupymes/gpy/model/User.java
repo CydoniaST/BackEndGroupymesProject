@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 import java.util.List;
 import lombok.*;
+import net.groupymes.gpy.security.jwt.Token;
 
 @Entity
 public class User {
@@ -24,6 +25,7 @@ public class User {
     @Setter
     private String encodedPassword;
 
+
     @Getter
     @Setter
     @ElementCollection(fetch = FetchType.EAGER)
@@ -31,7 +33,7 @@ public class User {
 
     @Getter
     @Setter
-    @OneToOne(mappedBy = "user")
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)  //Esto indica que User es el lado inverso
     private Client client;
 
     public User() {

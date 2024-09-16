@@ -22,7 +22,8 @@ public class Client {
     @Column(name = "correo", nullable = false, unique = true)
     private String email;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne
+    @JoinColumn(name = "user_id", referencedColumnName = "id")  //Esto crea la columna user_id en Client
     private User user;
 
     //Estudiar si almacenar las API key
@@ -33,6 +34,7 @@ public class Client {
         this.id = id;
         this.company = company;
         this.email = email;
+        this.user = user;
     }
 
     public Client(String company, String email, User user){
