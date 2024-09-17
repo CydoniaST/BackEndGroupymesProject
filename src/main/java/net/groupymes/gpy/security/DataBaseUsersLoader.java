@@ -32,11 +32,19 @@ public class DataBaseUsersLoader {
         userRepository.save(pringao);
 
         // Crear los clientes y asociarlos a los usuarios
-        Client joselu = new Client("joselu", "joselu@gmail.com", admin);
-        Client perro = new Client("perro", "perrete@perrete.com", pringao);
+        Client joselu = new Client("joselu", "joselu@gmail.com",null,null);
+        Client perro = new Client("perro", "perrete@perrete.com",null,null);
+
+        admin.setClient(joselu);
+        pringao.setClient(perro);
 
         clientRepository.save(joselu);
         clientRepository.save(perro);
+
+        userRepository.save(admin);
+        userRepository.save(pringao);
+
+
     }
 
 

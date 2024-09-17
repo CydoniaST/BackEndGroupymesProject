@@ -25,6 +25,9 @@ public class User {
     @Setter
     private String encodedPassword;
 
+    @Getter
+    @Setter
+    private String userToken;
 
     @Getter
     @Setter
@@ -33,7 +36,7 @@ public class User {
 
     @Getter
     @Setter
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)  //Esto indica que User es el lado inverso
+    @OneToOne  //Esto indica que User es el lado inverso
     private Client client;
 
     public User() {

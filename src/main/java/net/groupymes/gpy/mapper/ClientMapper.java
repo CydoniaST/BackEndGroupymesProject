@@ -10,7 +10,8 @@ public class ClientMapper {
                 client.getId(),
                 client.getCompany(),
                 client.getEmail(),
-                client.getUser()
+                client.getMetaKey(),
+                client.getG4Key()
         );
     }
 
@@ -19,7 +20,8 @@ public class ClientMapper {
                 clientDto.getId(),
                 clientDto.getCompany(),
                 clientDto.getEmail(),
-                clientDto.getUser()
+                clientDto.getMetaKey(),
+                clientDto.getG4Key()
         );
     }
 

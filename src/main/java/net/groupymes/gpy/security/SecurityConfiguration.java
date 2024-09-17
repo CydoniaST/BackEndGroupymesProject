@@ -63,43 +63,6 @@ public class SecurityConfiguration {
         }
 
 
-        //http basic deprecated
-        /*@Bean
-        public SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
-            http
-                    .authorizeHttpRequests(authorize -> authorize
-                            .requestMatchers("/api/**").authenticated()
-                    )
-                    .exceptionHandling(handling ->
-                            handling.authenticationEntryPoint(unauthorizedHandlerJwt)
-                    )
-                    .httpBasic()  // Habilitar la autenticación básica
-                    .and()
-                    .sessionManagement(session ->
-                            session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                    );
-
-            return http.build();
-        }*/
-
-        //http basic weno
-//        @Bean
-//        public SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
-//            http
-//                    .authorizeHttpRequests(authorize -> authorize
-//                            .requestMatchers("/api/**").authenticated()
-//                    )
-//                    .exceptionHandling(exception -> exception
-//                            .authenticationEntryPoint(unauthorizedHandlerJwt)
-//                    )
-//                    .httpBasic(Customizer.withDefaults()) // Configuración recomendada en la nueva versión
-//                    .sessionManagement(session -> session
-//                            .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-//                    );
-//
-//            return http.build();
-//        }
-
 
     //solo jwt
         @Bean
@@ -115,11 +78,16 @@ public class SecurityConfiguration {
             http
                     .authorizeHttpRequests(authorize -> authorize
                             // PRIVATE ENDPOINTS
-                            .requestMatchers(HttpMethod.POST, "/api/clients/**").hasRole("ADMIN")//hasAnyRole("USER","ADMIN")
-                            .requestMatchers(HttpMethod.PUT, "/api/clients/**").hasRole("ADMIN")//hasAnyRole("USER","ADMIN")
-                            .requestMatchers(HttpMethod.GET, "/api/clients/**").hasAnyRole("ADMIN","USER")//hasAnyRole("USER","ADMIN")
-                            .requestMatchers(HttpMethod.DELETE, "/api/clients/**").hasRole("ADMIN")//hasAnyRole("USER","ADMIN")
+                            //.requestMatchers(HttpMethod.POST, "/api/clients/**").hasRole("ADMIN")//hasAnyRole("USER","ADMIN")
+                            //.requestMatchers(HttpMethod.PUT, "/api/clients/**").hasRole("ADMIN")//hasAnyRole("USER","ADMIN")
+                            //.requestMatchers(HttpMethod.GET, "/api/clients/**").hasAnyRole("ADMIN","USER")//hasAnyRole("USER","ADMIN")
+                            //.requestMatchers(HttpMethod.DELETE, "/api/clients/**").hasRole("ADMIN")//hasAnyRole("USER","ADMIN")
                             // PUBLIC ENDPOINTS
+                            .requestMatchers(HttpMethod.POST, "/api/clients/**").permitAll()
+                            .requestMatchers(HttpMethod.PUT, "/api/clients/**").permitAll()
+                            .requestMatchers(HttpMethod.GET, "/api/clients/**").permitAll()
+                            .requestMatchers(HttpMethod.DELETE, "/api/clients/**").permitAll()
+
                             .requestMatchers(HttpMethod.POST, "/api/authentication/login").permitAll()
                             .requestMatchers(HttpMethod.POST, "/api/authentication/validate").permitAll()
                             .anyRequest().permitAll()
@@ -139,6 +107,7 @@ public class SecurityConfiguration {
 
             // Add JWT Token filter
             http.addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
+
 
             return http.build();
         }

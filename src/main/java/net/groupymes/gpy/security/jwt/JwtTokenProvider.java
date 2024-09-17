@@ -53,6 +53,7 @@ public class JwtTokenProvider {
 
 	public boolean validateToken(String token) {
 		try {
+			LOG.info("Token JWT recibido: " + token);
 			Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(token);
 			return true;
 		} catch (SignatureException ex) {

@@ -9,6 +9,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 @Entity
 public class Client {
 
@@ -22,25 +23,20 @@ public class Client {
     @Column(name = "correo", nullable = false, unique = true)
     private String email;
 
-    @OneToOne
-    @JoinColumn(name = "user_id", referencedColumnName = "id")  //Esto crea la columna user_id en Client
-    private User user;
 
-    //Estudiar si almacenar las API key
-    //@OneToOne
-    //private String fbApiKey; gAnalyticsApiKey;
+    @Column(name = "metaAPIKey")
+    private String metaKey;
 
-    public Client(Long id, String company, String email, User user) {
-        this.id = id;
+
+    @Column(name = "googleAPIKey")
+    private String g4Key;
+
+    public Client(String company, String email, String metaKey, String g4Key) {
         this.company = company;
         this.email = email;
-        this.user = user;
+        this.metaKey = metaKey;
+        this.g4Key = g4Key;
     }
 
-    public Client(String company, String email, User user){
-        this.company = company;
-        this.email = email;
-        this.user = user;
-    }
 
 }

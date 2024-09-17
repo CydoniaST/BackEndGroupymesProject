@@ -36,9 +36,11 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 
 		try {
 			String token = getJwtToken(request, true);
+			LOG.info("Token JWT recibido: " + token);
+			LOG.info("Validation status MAMAHUEVO: "+jwtTokenProvider.validateToken(token));
 
 			if (StringUtils.hasText(token) && jwtTokenProvider.validateToken(token)) {
-
+				LOG.info("Token JWT recibid2o: " + token);
 				String username = jwtTokenProvider.getUsername(token);
 
 				UserDetails userDetails = userDetailsService.loadUserByUsername(username);
@@ -78,6 +80,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
 			}
 
 			return SecurityCipher.decrypt(accessToken);
+			//return accessToken;
 		}
 		return null;
 	}
