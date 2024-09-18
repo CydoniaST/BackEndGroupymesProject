@@ -62,7 +62,6 @@ public class UserController {
     }*/
 
 
-
     //login notCookie
     @PostMapping("/login")
     public ResponseEntity<?> createAuthToken(@RequestBody LoginRequest loginRequest) throws Exception {

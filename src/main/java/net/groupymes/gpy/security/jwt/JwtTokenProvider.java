@@ -29,7 +29,7 @@ public class JwtTokenProvider {
 	private String jwtSecret;
 
 	private static long JWT_EXPIRATION_IN_MS = 5400000;
-	private static Long REFRESH_TOKEN_EXPIRATION_MSEC = 10800000l;
+	private static Long REFRESH_TOKEN_EXPIRATION_MSEC = 10800000L;
 
 	@Autowired
 	private UserDetailsService userDetailsService;
