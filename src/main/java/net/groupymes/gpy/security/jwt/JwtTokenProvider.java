@@ -28,8 +28,16 @@ public class JwtTokenProvider {
 	@Value("${jwt.secret}")
 	private String jwtSecret;
 
-	private static long JWT_EXPIRATION_IN_MS = 5400000;
-	private static Long REFRESH_TOKEN_EXPIRATION_MSEC = 10800000L;
+	// Constantes para controlar la duración del token JWT
+	private static final long HOURS_IN_MS = 60 * 60 * 1000;  // 1 hora en milisegundos
+	private static final long DAYS_IN_MS = 24 * HOURS_IN_MS;  // 1 día en milisegundos
+
+	// Controlar la expiración del JWT en base a días y horas
+	private static long JWT_EXPIRATION_IN_MS = 7 * DAYS_IN_MS + 12 * HOURS_IN_MS;  // 7 días y 12 horas
+
+	// Controlar la expiración del refresh token en base a días
+	private static long REFRESH_TOKEN_EXPIRATION_MSEC = 15 * DAYS_IN_MS;  // 15 días
+
 
 	@Autowired
 	private UserDetailsService userDetailsService;
