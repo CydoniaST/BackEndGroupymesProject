@@ -32,8 +32,8 @@ public class DataBaseUsersLoader {
         userRepository.save(pringao);
 
         // Crear los clientes y asociarlos a los usuarios
-        Client joselu = new Client("joselu", "joselu@gmail.com",null,null);
-        Client perro = new Client("perro", "perrete@perrete.com",null,null);
+        Client joselu = new Client("joselu", "joselu@gmail.com","josete","josetón");
+        Client perro = new Client("perro", "perrete@perrete.com","metaPerro","googlePerro");
 
         admin.setClient(joselu);
         pringao.setClient(perro);
